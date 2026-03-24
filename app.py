@@ -21,7 +21,7 @@ def predict():
     hackathons = int(request.form['hackathons_participated'])
 
     # --- THE BUSINESS LOGIC GUARDRAIL ---
-    # If the stats are critically low, bypass the AI and automatically return "Not Placed"
+    # If the stats are critically low, then bypass the AI and automatically return "Not Placed"
     if cgpa < 5.0 or coding < 30:
         result = "Warning: Student Might Not Be Placed ⚠️"
         return render_template('index.html', prediction_text=result)
@@ -37,7 +37,7 @@ def predict():
                                   'hackathons_participated'
                               ])
 
-    # Ask the AI to predict
+    # Asking the AI to predict
     prediction = model.predict(input_data)[0]
 
     if prediction == 'Placed':
